@@ -1,0 +1,50 @@
+# dj-backup configuration
+# Copy this to backup.conf and edit with your values.
+
+# ── Volumes ──────────────────────────────────────────────
+# Volume name of your primary DJ USB (mounted at /Volumes/<name>)
+SOURCE_VOLUME="USB_DJ"
+
+# Volume name of your secondary backup USB (optional)
+BACKUP_VOLUME="USB_DJ_BACKUP"
+
+# ── Traktor ──────────────────────────────────────────────
+# Path to Traktor root directory, relative to USB root
+TRAKTOR_DIR="Traktor"
+
+# Enable git versioning of collection.nml and config files
+GIT_ENABLED=true
+
+# Files to track in git (relative to TRAKTOR_DIR)
+# Colon-separated list
+GIT_TRACKED_PATTERNS="collection.nml:*.conf:*.cfg"
+
+# ── iCloud ───────────────────────────────────────────────
+# Subfolder name inside iCloud Drive for backups
+ICLOUD_SUBFOLDER="DJ-Backup"
+
+# Directories to exclude from iCloud sync (colon-separated)
+# Stripes are large and regenerable; .git is handled separately
+EXCLUDE_FROM_ICLOUD="Stripes:.git:.DS_Store"
+
+# ── USB-to-USB sync ─────────────────────────────────────
+# Directories to exclude from USB backup sync (colon-separated)
+EXCLUDE_FROM_USB=".DS_Store"
+
+# ── rsync behavior ───────────────────────────────────────
+# Mirror deletions to backup targets (true = --delete flag)
+# Set to false if you want backups to accumulate removed files
+RSYNC_DELETE=true
+
+# Additional rsync flags (space-separated)
+RSYNC_EXTRA_FLAGS=""
+
+# ── Logging ──────────────────────────────────────────────
+LOG_FILE="$HOME/.dj-backup.log"
+
+# Rotate log when it exceeds this size (bytes). Default 1MB.
+LOG_MAX_BYTES=1048576
+
+# ── Notifications ────────────────────────────────────────
+# Show macOS notification on backup completion
+NOTIFY=true

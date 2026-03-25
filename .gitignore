@@ -1,0 +1,8 @@
+# Local config with user-specific paths
+config/backup.conf
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
